@@ -9,7 +9,7 @@ const getTtsWsUrl = () => {
   if (envUrl) return envUrl;
   const isHttps = window.location.protocol === 'https:';
   const wsProtocol = isHttps ? 'wss' : 'ws';
-  return `${wsProtocol}://${window.location.hostname}:8000/ws/tts`;
+  return `${wsProtocol}://${window.location.hostname}:9000/ws/tts`;
 };
 
 function Waveform({ peaks, duration, currentTime, disabled, onSeek }) {
