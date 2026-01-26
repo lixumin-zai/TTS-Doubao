@@ -101,12 +101,13 @@ async def websocket_endpoint(websocket: WebSocket):
         text = data.get("text", "")
         speed = data.get("speed", 20)
         pitch = data.get("pitch", 0)
-        
+        speaker = data.get("speaker", CONFIG["speaker"])
+        print(speaker)
         # 2. Setup connection to Doubao TTS
         web_tab_id = str(uuid.uuid4())
         base_url = "wss://ws-samantha.doubao.com/samantha/audio/tts"
         params = {
-            "speaker": CONFIG["speaker"],
+            "speaker": speaker,
             "format": "aac",
             "mode": "0",
             "speech_rate": str(speed),

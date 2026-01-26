@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, Pause, Play, RotateCcw, Settings, Type, Volume2 } from 'lucide-react';
+import { Download, Pause, Play, RotateCcw, Settings, Type, Volume2, Mic } from 'lucide-react';
+import { VOICES } from './voices';
 import './index.css';
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -156,6 +157,7 @@ function App() {
   const [text, setText] = useState(`你好，豆包`);
   const [speed, setSpeed] = useState(20);
   const [pitch, setPitch] = useState(0);
+  const [speaker, setSpeaker] = useState('zh_female_wenroutaozi_v2_mars_bigtts');
 
   const [audioUrl, setAudioUrl] = useState(null);
   const [peaks, setPeaks] = useState([]);
@@ -288,6 +290,7 @@ function App() {
           text,
           speed,
           pitch,
+          speaker,
         }),
       );
     };
@@ -370,6 +373,28 @@ function App() {
             </div>
 
             <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4">
+              <div className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
+                <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
+                  <Mic size={14} className="text-indigo-400" />
+                  <span>选择音色</span>
+                </div>
+                <select
+                  value={speaker}
+                  onChange={(e) => setSpeaker(e.target.value)}
+                  className="w-full rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-sm text-slate-200 outline-none transition-colors hover:border-slate-700 focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
+                >
+                  {VOICES.map((group) => (
+                    <optgroup key={group.category} label={group.category}>
+                      {group.items.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
+
               <textarea
                 className="custom-scrollbar min-h-0 flex-1 resize-none rounded-xl border border-slate-800 bg-slate-950/40 p-4 text-sm leading-relaxed text-slate-100 outline-none ring-0 placeholder:text-slate-600 focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/20"
                 value={text}
